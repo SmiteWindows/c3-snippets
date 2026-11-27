@@ -1,0 +1,184 @@
+{
+  "C3 module with main": {
+    "prefix": "c3-main",
+    "description": "A C3 module with an imported io module and a main function.",
+    "body": [
+      "module ${1:my_module};",
+      "",
+      "import std::io;",
+      "",
+      "fn void main()",
+      "{",
+      "\tio::printn(\"${2:Hello, World!}\");",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Import": {
+    "prefix": "import",
+    "description": "Import another C3 module.",
+    "body": [
+      "import ${1:std::io};"
+    ]
+  },
+  "Function": {
+    "prefix": "fn",
+    "description": "A plain C3 function.",
+    "body": [
+      "fn ${1:void} ${2:name}(${3:int arg})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Type method": {
+    "prefix": "method",
+    "description": "A method attached to a user-defined type.",
+    "body": [
+      "fn ${1:void} ${2:Type}.${3:method}(${4:Type* this})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Struct": {
+    "prefix": "struct",
+    "description": "A C3 struct type.",
+    "body": [
+      "struct ${1:Name}",
+      "{",
+      "\t${2:int field};",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Generic module and struct": {
+    "prefix": "generic-struct",
+    "description": "A generic C3 module with a struct that stores typed elements.",
+    "body": [
+      "module ${1:stack} <${2:Type}>;",
+      "",
+      "struct ${3:Stack}",
+      "{",
+      "\tsz capacity;",
+      "\tsz size;",
+      "\t${2:Type}* ${4:elems};",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Enum": {
+    "prefix": "enum",
+    "description": "A C3 enum with an explicit underlying type.",
+    "body": [
+      "enum ${1:Status} : ${2:int}",
+      "{",
+      "\t${3:IDLE},",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Interface": {
+    "prefix": "interface",
+    "description": "A dynamic C3 interface with one method declaration.",
+    "body": [
+      "interface ${1:Name}",
+      "{",
+      "\tfn ${2:void} ${3:method}();",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Constant": {
+    "prefix": "const",
+    "description": "A typed compile-time constant.",
+    "body": [
+      "const ${1:int} ${2:NAME} = ${3:0};"
+    ]
+  },
+  "Type alias": {
+    "prefix": "alias",
+    "description": "Create a C3 type or function-pointer alias.",
+    "body": [
+      "alias ${1:Callback} = ${2:fn int(char* text)};"
+    ]
+  },
+  "Excuse and optional result": {
+    "prefix": "optional-fn",
+    "description": "A function returning an optional result with a declared excuse.",
+    "body": [
+      "excuse ${1:MY_FAULT};",
+      "",
+      "fn ${2:Result}? ${3:name}(${4:int arg})",
+      "{",
+      "\tif (${5:arg == 0}) return ${1:MY_FAULT}~;",
+      "\treturn ${6:value};",
+      "}"
+    ]
+  },
+  "Catch optional result": {
+    "prefix": "catch",
+    "description": "Handle an optional result with a catch branch.",
+    "body": [
+      "if (catch ${1:err} = ${2:result})",
+      "{",
+      "\t${3:io::printn(\"Error\");}",
+      "\treturn ${1:err}~;",
+      "}",
+      "$0"
+    ]
+  },
+  "Defer cleanup block": {
+    "prefix": "defer",
+    "description": "Run cleanup code when the current scope exits.",
+    "body": [
+      "defer {",
+      "\t${1:// cleanup}",
+      "}"
+    ]
+  },
+  "For loop": {
+    "prefix": "for",
+    "description": "A C-style for loop.",
+    "body": [
+      "for (int ${1:i} = 0; ${1:i} < ${2:count}; ${1:i}++)",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Foreach loop": {
+    "prefix": "foreach",
+    "description": "Iterate over a collection with an index and value.",
+    "body": [
+      "foreach (${1:index}, ${2:value} : ${3:values})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Switch": {
+    "prefix": "switch",
+    "description": "A C3 switch with a case and default branch.",
+    "body": [
+      "switch (${1:value})",
+      "{",
+      "\tcase ${2:CASE}:",
+      "\t\t$0",
+      "\tdefault:",
+      "\t\t${3:}",
+      "}"
+    ]
+  },
+  "Macro": {
+    "prefix": "macro",
+    "description": "A simple C3 macro definition.",
+    "body": [
+      "macro ${1:name}(${2:arg})",
+      "{",
+      "\treturn ${2:arg};",
+      "\t$0",
+      "}"
+    ]
+  }
+}

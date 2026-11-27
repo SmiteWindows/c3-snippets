@@ -1,0 +1,8 @@
+id = "c3-snippets"
+name = "C3 Snippets"
+version = "0.1.0"
+schema_version = 1
+authors = ["c3ls contributors"]
+description = "Common code snippets for the C3 programming language."
+repository = "https://example.com/c3-snippets"
+snippets = ["./snippets/c3.json"]
