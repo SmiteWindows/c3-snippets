@@ -14,6 +14,13 @@
       "}"
     ]
   },
+  "Module declaration": {
+    "prefix": "module",
+    "description": "Declare a C3 module name.",
+    "body": [
+      "module ${1:name};"
+    ]
+  },
   "Import": {
     "prefix": "import",
     "description": "Import another C3 module.",
@@ -48,6 +55,28 @@
       "struct ${1:Name}",
       "{",
       "\t${2:int field};",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Bitstruct": {
+    "prefix": "bitstruct",
+    "description": "A C3 bitstruct packed over an underlying integer type.",
+    "body": [
+      "bitstruct ${1:Name} : ${2:uint}",
+      "{",
+      "\t${3:bool flag};",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Union": {
+    "prefix": "union",
+    "description": "A C3 union with one overlapping member.",
+    "body": [
+      "union ${1:Name}",
+      "{",
+      "\t${2:type} ${3:field};",
       "\t$0",
       "}"
     ]
@@ -96,11 +125,43 @@
       "const ${1:int} ${2:NAME} = ${3:0};"
     ]
   },
+  "Constset": {
+    "prefix": "constset",
+    "description": "An inline constant set with one member.",
+    "body": [
+      "constset ${1:Name} : inline ${2:int}",
+      "{",
+      "\t${3:IDENTIFIER} = ${4:value},",
+      "\t$0",
+      "}"
+    ]
+  },
   "Type alias": {
     "prefix": "alias",
     "description": "Create a C3 type or function-pointer alias.",
     "body": [
       "alias ${1:Callback} = ${2:fn int(char* text)};"
+    ]
+  },
+  "Type typedef": {
+    "prefix": "typedef",
+    "description": "Create a C3 typedef for a simple type or inline expression.",
+    "body": [
+      "typedef ${1:Name} = ${2:Type};"
+    ]
+  },
+  "External C function": {
+    "prefix": "cfunction",
+    "description": "Declare an external C function with a C symbol name.",
+    "body": [
+      "extern fn ${1:type} ${2:c3_name}(${3:args}) @cname(\"${4:c_name}\");"
+    ]
+  },
+  "Excuse declaration": {
+    "prefix": "excuse",
+    "description": "Declare an excuse name used by optional results.",
+    "body": [
+      "excuse ${1:MY_FAULT};"
     ]
   },
   "Excuse and optional result": {
@@ -128,6 +189,41 @@
       "$0"
     ]
   },
+  "Local variable": {
+    "prefix": "var",
+    "description": "Declare a local variable without an initializer.",
+    "body": [
+      "${1:type} ${2:name};"
+    ]
+  },
+  "Assigned variable": {
+    "prefix": "vassign",
+    "description": "Declare and initialize a local variable.",
+    "body": [
+      "${1:type} ${2:name} = ${3:value};"
+    ]
+  },
+  "Uninitialized variable": {
+    "prefix": "vnoinit",
+    "description": "Declare a variable that is not initialized.",
+    "body": [
+      "${1:type} ${2:name} @noinit;"
+    ]
+  },
+  "Dynamic array": {
+    "prefix": "array",
+    "description": "Declare a dynamic array variable.",
+    "body": [
+      "${1:type}[] ${2:name};"
+    ]
+  },
+  "Array initializer": {
+    "prefix": "array-init",
+    "description": "Declare a dynamic array with an initializer list.",
+    "body": [
+      "${1:type}[] ${2:name} = { ${3:elements} };"
+    ]
+  },
   "Defer cleanup block": {
     "prefix": "defer",
     "description": "Run cleanup code when the current scope exits.",
@@ -135,6 +231,66 @@
       "defer {",
       "\t${1:// cleanup}",
       "}"
+    ]
+  },
+  "If statement": {
+    "prefix": "if",
+    "description": "A basic if statement.",
+    "body": [
+      "if (${1:expr})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Else if statement": {
+    "prefix": "elsif",
+    "description": "An else-if branch.",
+    "body": [
+      "else if (${1:expr})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Else statement": {
+    "prefix": "else",
+    "description": "A final else branch.",
+    "body": [
+      "else",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Case branch": {
+    "prefix": "case",
+    "description": "A switch case branch.",
+    "body": [
+      "case ${1:value}:",
+      "\t${2:break}",
+      "\t$0"
+    ]
+  },
+  "While loop": {
+    "prefix": "while",
+    "description": "A condition-controlled while loop.",
+    "body": [
+      "while (${1:condition})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Do-while loop": {
+    "prefix": "do-while",
+    "description": "A loop that runs once and repeats while the condition holds.",
+    "body": [
+      "do",
+      "{",
+      "\t$0",
+      "}",
+      "while (${1:condition});"
     ]
   },
   "For loop": {
@@ -149,7 +305,7 @@
   },
   "Foreach loop": {
     "prefix": "foreach",
-    "description": "Iterate over a collection with an index and value.",
+    "description": "Iterate with an index and value over a collection.",
     "body": [
       "foreach (${1:index}, ${2:value} : ${3:values})",
       "{",
@@ -166,7 +322,7 @@
       "\tcase ${2:CASE}:",
       "\t\t$0",
       "\tdefault:",
-      "\t\t${3:}",
+      "\t\t${3:break}",
       "}"
     ]
   },

@@ -6,10 +6,13 @@ Common code snippets for the C3 programming language in Zed.
 
 - Module and `main` entry point
 - Imports, functions, and type methods
-- Structs, generic modules, enums, and interfaces
-- Constants, aliases, macros
-- Optional results, excuse declarations, and catch branches
-- `defer`, `for`, `foreach`, and `switch`
+- Structs, bitstructs, unions, generic modules, enums, and interfaces
+- Constants, `constset`, aliases, typedefs, and external C functions
+- Local variables, dynamic arrays, and uninitialized variables
+- Excuse declarations, optional results, and catch branches
+- `if`, `else if`, `else`, `case`, `while`, `do-while`, `for`, `foreach`, `switch`, `defer`, and `macro`
+
+The snippet set now contains 35 entries. Several bodies were adapted from the upstream MIT-licensed `c3lang/vscode-c3` extension; attribution is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Layout
 
