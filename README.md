@@ -30,4 +30,4 @@ The snippet file is matched to the **C3** language by its lowercase scope name, 
 ## Notes
 
 - This extension provides snippets only; install a separate C3 language extension for grammar, highlighting, and LSP support.
-- Before publishing, replace `repository` in `extension.toml` with the real repository URL.
+- `repository` in `extension.toml` points to the planned `SmiteWindows/c3-snippets` GitHub repository; create that remote before publishing.
