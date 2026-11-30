@@ -11,8 +11,9 @@ Common code snippets for the C3 programming language in Zed.
 - Compile-time typeids, `$` value/type variables, `$Typeof`, `$Typefrom`, `$defined`, `$assert`, `$if`, `$switch`, `$for`, `$foreach`, compile-time ternary, generic functions, and generic aliases
 - Optional variables, fault values, `try`, `catch`, rethrow `!`, force unwrap `!!`, `??` defaults, `@try`, `@try_catch`, `defer try`, and `defer catch`
 - Macro expression parameters, compile-time parameters, trailing blocks, raw/typed/any vaargs, `$vaarg.len`, indexed vaargs, vaarg splatting, and `$stringify`
+- Contract comments with `@param`, `@require`, `@ensure`, `@return`, `@return?`, `@pure`, and macro `$defined` preconditions
 
-The snippet set contains 72 entries. Several bodies were adapted from the upstream MIT-licensed `c3lang/vscode-c3` extension; attribution is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+The snippet set contains 80 entries. Several bodies were adapted from the upstream MIT-licensed `c3lang/vscode-c3` extension; attribution is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Layout
 

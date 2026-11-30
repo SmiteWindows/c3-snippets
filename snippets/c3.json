@@ -648,5 +648,91 @@
     "body": [
       "\\$stringify(#${1:expr})"
     ]
+  },
+  "Contracted function": {
+    "prefix": "contract-fn",
+    "description": "A function with parameter, precondition, postcondition, return, and pure contracts.",
+    "body": [
+      "<*",
+      "\t${1:Describe what the function does.}",
+      "",
+      "\t@param [${2:&in}] ${3:value} : \"${4:Parameter description.}\"",
+      "\t@require ${5:*value > 0} : \"${6:Value must be positive.}\"",
+      "\t@ensure ${7:return > 0}",
+      "\t@return \"${8:The return value.}\"",
+      "\t@pure",
+      "*>",
+      "fn ${9:int} ${10:name}(${11:int* value})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Contract precondition": {
+    "prefix": "contract-require",
+    "description": "A @require precondition comment attached to a function or macro.",
+    "body": [
+      "<*",
+      "\t@require ${1:condition} : \"${2:Optional error message.}\"",
+      "*>"
+    ]
+  },
+  "Contract postcondition": {
+    "prefix": "contract-ensure",
+    "description": "An @ensure postcondition that checks the return value or resulting state.",
+    "body": [
+      "<*",
+      "\t@ensure ${1:condition} : \"${2:Optional error message.}\"",
+      "*>"
+    ]
+  },
+  "Contract parameter annotation": {
+    "prefix": "contract-param",
+    "description": "Document a pointer parameter with an in/out/inout access contract.",
+    "body": [
+      "<*",
+      "\t@param [${1:&in}] ${2:name} : \"${3:Parameter description.}\"",
+      "*>"
+    ]
+  },
+  "Contract return documentation": {
+    "prefix": "contract-return",
+    "description": "Document a function's normal return value in a contract comment.",
+    "body": [
+      "<*",
+      "\t@return \"${1:Description of the return value.}\"",
+      "*>"
+    ]
+  },
+  "Contract fault documentation": {
+    "prefix": "contract-return-fault",
+    "description": "List optional faults returned by a function, including faults inherited from another function.",
+    "body": [
+      "<*",
+      "\t@return? ${1:FAULT}, ${2:other_fn}! : \"${3:Optional fault description.}\"",
+      "*>"
+    ]
+  },
+  "Pure contract": {
+    "prefix": "contract-pure",
+    "description": "Mark a function or macro contract as pure: no global writes and only pure callees.",
+    "body": [
+      "<*",
+      "\t@pure",
+      "*>"
+    ]
+  },
+  "Macro precondition": {
+    "prefix": "contract-macro-require",
+    "description": "A macro with a compile-time defined precondition.",
+    "body": [
+      "<*",
+      "\t@require \\$defined(${1:expression}) : \"${2:Expected expression to be defined.}\"",
+      "*>",
+      "macro ${3:void} ${4:name}(${5:args})",
+      "{",
+      "\t$0",
+      "}"
+    ]
   }
 }
