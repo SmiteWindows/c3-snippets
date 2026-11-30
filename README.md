@@ -4,15 +4,15 @@ Common code snippets for the C3 programming language in Zed.
 
 ## Included snippets
 
-- Module and `main` entry point
-- Imports, functions, and type methods
+- Module and `main` entry point; imports, functions, and type methods
 - Structs, bitstructs, unions, generic modules, enums, and interfaces
 - Constants, `constset`, aliases, typedefs, and external C functions
-- Local variables, dynamic arrays, and uninitialized variables
-- Excuse declarations, optional results, and catch branches
-- `if`, `else if`, `else`, `case`, `while`, `do-while`, `for`, `foreach`, `switch`, `defer`, and `macro`
+- Local variables, dynamic arrays, uninitialized variables, and control flow
+- Compile-time typeids, `$` value/type variables, `$Typeof`, `$Typefrom`, `$defined`, `$assert`, `$if`, `$switch`, `$for`, `$foreach`, compile-time ternary, generic functions, and generic aliases
+- Optional variables, fault values, `try`, `catch`, rethrow `!`, force unwrap `!!`, `??` defaults, `@try`, `@try_catch`, `defer try`, and `defer catch`
+- Macro expression parameters, compile-time parameters, trailing blocks, raw/typed/any vaargs, `$vaarg.len`, indexed vaargs, vaarg splatting, and `$stringify`
 
-The snippet set now contains 35 entries. Several bodies were adapted from the upstream MIT-licensed `c3lang/vscode-c3` extension; attribution is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+The snippet set contains 72 entries. Several bodies were adapted from the upstream MIT-licensed `c3lang/vscode-c3` extension; attribution is in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Layout
 

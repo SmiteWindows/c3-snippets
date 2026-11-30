@@ -336,5 +336,317 @@
       "\t$0",
       "}"
     ]
+  },
+  "Compile-time constant typeid": {
+    "prefix": "const-typeid",
+    "description": "Bind a compile-time typeid constant.",
+    "body": [
+      "const typeid ${1:TYPE_ID} = ${2:Type}::typeid;"
+    ]
+  },
+  "Local typeid variable": {
+    "prefix": "typeid-var",
+    "description": "Declare a local typeid variable from an expression.",
+    "body": [
+      "typeid ${1:name} = ${2:expr};"
+    ]
+  },
+  "Compile-time value variable": {
+    "prefix": "ct-value",
+    "description": "Declare a mutable compile-time value variable.",
+    "body": [
+      "var \\$${1:name} = ${2:expr};"
+    ]
+  },
+  "Typed compile-time value": {
+    "prefix": "ct-typed-value",
+    "description": "Declare a typed compile-time value variable.",
+    "body": [
+      "${1:Type} \\$${2:name} = ${3:expr};"
+    ]
+  },
+  "Compile-time type variable": {
+    "prefix": "ct-type",
+    "description": "Declare a compile-time type variable.",
+    "body": [
+      "var \\$${1:Name};"
+    ]
+  },
+  "Compile-time typeof": {
+    "prefix": "typeof",
+    "description": "Obtain the compile-time type of an expression without evaluating it.",
+    "body": [
+      "\\$Typeof(${1:expr})"
+    ]
+  },
+  "Compile-time typefrom": {
+    "prefix": "typefrom",
+    "description": "Convert a typeid or compile-time string to a type.",
+    "body": [
+      "\\$Typefrom(${1:typeid})"
+    ]
+  },
+  "Compile-time defined check": {
+    "prefix": "ct-defined",
+    "description": "Check that an expression or declaration is defined.",
+    "body": [
+      "\\$defined(${1:expr})"
+    ]
+  },
+  "Compile-time assert": {
+    "prefix": "ct-assert",
+    "description": "Evaluate a condition at compile time.",
+    "body": [
+      "\\$assert(${1:condition});"
+    ]
+  },
+  "Generic function": {
+    "prefix": "generic-fn",
+    "description": "A function parameterized by a generic type.",
+    "body": [
+      "fn ${1:Type} ${2:name}(${3:Type} ${4:arg}) <${3:Type}>",
+      "{",
+      "\treturn ${4:arg};",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Generic alias": {
+    "prefix": "generic-alias",
+    "description": "A generic type alias.",
+    "body": [
+      "alias ${1:Pair}<${2:Type}> = ${3:Type}[2];"
+    ]
+  },
+  "Compile-time if": {
+    "prefix": "ct-if",
+    "description": "Compile-time conditional compilation branches.",
+    "body": [
+      "\\$if ${1:condition}:",
+      "\t${2:// retained code}",
+      "\\$else",
+      "\t${3:// discarded code}",
+      "\\$endif"
+    ]
+  },
+  "Compile-time switch": {
+    "prefix": "ct-switch",
+    "description": "Compile-time selection over a constant value.",
+    "body": [
+      "\\$switch ${1:value}:",
+      "\t\\$case ${2:1}:",
+      "\t\t${3:action};",
+      "\t\\$default:",
+      "\t\t${4:action};",
+      "\\$endswitch"
+    ]
+  },
+  "Compile-time for": {
+    "prefix": "ct-for",
+    "description": "Compile-time loop over a compile-time counter.",
+    "body": [
+      "\\$for var \\$${1:i} = 0; \\$${1:i} < ${2:count}; \\$${1:i}++:",
+      "\t${3:statement};",
+      "\\$endfor"
+    ]
+  },
+  "Compile-time foreach": {
+    "prefix": "ct-foreach",
+    "description": "Compile-time iteration over a list or enum values.",
+    "body": [
+      "\\$foreach \\$${1:x} : ${2:values}:",
+      "\t${3:statement};",
+      "\\$endforeach"
+    ]
+  },
+  "Compile-time ternary": {
+    "prefix": "ct-ternary",
+    "description": "Compile-time conditional value selection.",
+    "body": [
+      "${1:condition} ??? ${2:true_value} : ${3:false_value};"
+    ]
+  },
+  "Optional variable": {
+    "prefix": "optional-var",
+    "description": "Declare a variable that may hold either a value or a fault.",
+    "body": [
+      "${1:Type}? ${2:name} = ${3:value};"
+    ]
+  },
+  "Fault as optional": {
+    "prefix": "optional-fault",
+    "description": "Convert an excuse fault into an optional empty value.",
+    "body": [
+      "${1:name} = ${2:EXCUSE}~;"
+    ]
+  },
+  "Try unwrap happy path": {
+    "prefix": "try",
+    "description": "Unwrap an optional on the successful result path.",
+    "body": [
+      "if (try ${1:val} = ${2:expr})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Catch optional expression": {
+    "prefix": "catch-expr",
+    "description": "Run a failure branch when an optional expression carries a fault.",
+    "body": [
+      "if (catch ${1:expr})",
+      "{",
+      "\t${2:return;}",
+      "}"
+    ]
+  },
+  "Rethrow optional fault": {
+    "prefix": "rethrow",
+    "description": "Unwrap an optional, returning its fault to the caller if present.",
+    "body": [
+      "${1:expr}!;"
+    ]
+  },
+  "Force unwrap optional": {
+    "prefix": "force-unwrap",
+    "description": "Unwrap an optional, panicking if it holds a fault.",
+    "body": [
+      "${1:expr}!!"
+    ]
+  },
+  "Optional or-else default": {
+    "prefix": "optional-or",
+    "description": "Use the optional value if normal, otherwise take the default.",
+    "body": [
+      "${1:value} = ${2:expr} ?? ${3:default};"
+    ]
+  },
+  "Macro @try conditional assignment": {
+    "prefix": "try-macro",
+    "description": "Assign an optional result to an lvalue with @try.",
+    "body": [
+      "if (catch ${1:err} = @try(${2:lvalue}, ${3:expr}))",
+      "{",
+      "\treturn ${1:err}~;",
+      "}"
+    ]
+  },
+  "Macro @try_catch expected fault": {
+    "prefix": "try-catch-macro",
+    "description": "Catch one expected fault and rethrow all other faults.",
+    "body": [
+      "if (@try_catch(${1:lvalue}, ${2:expr}, ${3:EXCUSE})!) ${4:break};"
+    ]
+  },
+  "Defer on success": {
+    "prefix": "defer-try",
+    "description": "Run cleanup only when the scope exits with a normal result.",
+    "body": [
+      "defer try ${1:statement};"
+    ]
+  },
+  "Defer on fault": {
+    "prefix": "defer-catch",
+    "description": "Capture the fault and run cleanup when the scope exits with an error.",
+    "body": [
+      "defer (catch ${1:err})",
+      "{",
+      "\t${2:io::printn(\"Cleanup on fault\");}",
+      "}"
+    ]
+  },
+  "Macro expression parameter": {
+    "prefix": "macro-expr",
+    "description": "A macro that accepts an unevaluated expression bound to its call site.",
+    "body": [
+      "macro ${1:void} @${2:name}(#${3:expr})",
+      "{",
+      "\treturn #${3:expr};",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Macro compile-time parameter": {
+    "prefix": "macro-ct",
+    "description": "A macro that accepts a compile-time constant or type.",
+    "body": [
+      "macro ${1:void} ${2:name}(\\$${3:param})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Macro trailing block": {
+    "prefix": "macro-block",
+    "description": "A macro that captures a trailing compound block.",
+    "body": [
+      "macro @${1:foreach}(${2:list}; @body(${3:index}, ${4:value}))",
+      "{",
+      "\tfor (int ${3:index} = 0; ${3:index} < ${2:list}.len; ${3:index}++)",
+      "\t{",
+      "\t\t@body(${3:index}, ${2:list}[${3:index}]);",
+      "\t}",
+      "}"
+    ]
+  },
+  "Macro raw vaargs": {
+    "prefix": "macro-vaarg",
+    "description": "A C-style raw vaarg macro iterating over unevaluated arguments.",
+    "body": [
+      "macro ${1:void} ${2:name}(...)",
+      "{",
+      "\t\\$for var \\$${3:i} = 0; \\$${3:i} < \\$vaarg.len; \\$${3:i}++:",
+      "\t\tio::printfn(\"%s = %s\", \\$stringify(\\$vaarg[\\$${3:i}]), \\$vaarg[\\$${3:i}]);",
+      "\t\\$endfor",
+      "}"
+    ]
+  },
+  "Macro typed vaargs": {
+    "prefix": "macro-typed-vaarg",
+    "description": "A macro accepting fixed-type variadic arguments.",
+    "body": [
+      "macro ${1:void} ${2:name}(${3:Type}... ${4:args})",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Macro any vaargs": {
+    "prefix": "macro-any-vaarg",
+    "description": "A macro accepting arbitrary variadic arguments.",
+    "body": [
+      "macro ${1:void} ${2:name}(${4:args}...)",
+      "{",
+      "\t$0",
+      "}"
+    ]
+  },
+  "Macro vaarg length": {
+    "prefix": "vaarg-len",
+    "description": "Return the number of raw macro vaarg arguments.",
+    "body": [
+      "\\$vaarg.len"
+    ]
+  },
+  "Macro vaarg element": {
+    "prefix": "vaarg-index",
+    "description": "Access one raw macro vaarg argument by index.",
+    "body": [
+      "\\$vaarg[${1:0}]"
+    ]
+  },
+  "Macro vaarg splat": {
+    "prefix": "vaarg-splat",
+    "description": "Expand all raw macro vaargs into another call or initializer.",
+    "body": [
+      "...\\$vaarg"
+    ]
+  },
+  "Macro stringify expression": {
+    "prefix": "stringify",
+    "description": "Stringify an expression parameter.",
+    "body": [
+      "\\$stringify(#${1:expr})"
+    ]
   }
 }

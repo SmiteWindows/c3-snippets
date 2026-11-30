@@ -7,7 +7,7 @@
 - License: MIT License
 - Copyright: `Copyright (c) 2024 C3 Language`
 
-Several snippet bodies in `snippets/c3.json` were adapted from the upstream VS Code extension. Adapted prefixes include `struct`, `array`, `fn`, `cfunction`, `var`, `vassign`, `vnoinit`, `alias`, `typedef`, `excuse`, `constset`, `module`, `switch`, `if`, `elsif`, `else`, `case`, `for`, `foreach`, and the upstream `do` loop was expanded into `do-while`. The bodies were reformatted for the Zed snippet schema: array prefixes were converted to scalar prefixes, placeholders were checked against the current Zed snippet format, and additional C3 constructs were added.
+Several snippet bodies in `snippets/c3.json` were adapted from the upstream VS Code extension. Adapted prefixes include `struct`, `array`, `fn`, `cfunction`, `var`, `vassign`, `vnoinit`, `alias`, `typedef`, `excuse`, `constset`, `module`, `switch`, `if`, `elsif`, `else`, `case`, `for`, `foreach`, and the upstream `do` loop was expanded into `do-while`. The bodies were reformatted for the Zed snippet schema: array prefixes were converted to scalar prefixes, placeholders were checked against the current Zed snippet format, and additional C3 constructs were added. Later compile-time, optional, and macro snippets follow current C3 documentation patterns rather than upstream VS Code snippet bodies.
 
 ### MIT permission notice
 
